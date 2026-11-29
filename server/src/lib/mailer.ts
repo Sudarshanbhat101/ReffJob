@@ -8,6 +8,9 @@ const transporter = nodemailer.createTransport({
   port: env.SMTP_PORT,
   secure: env.SMTP_PORT === 465,
   auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS || '' } : undefined,
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 15_000,
 });
 
 function htmlToText(html: string): string {
@@ -22,11 +25,34 @@ function htmlToText(html: string): string {
 
 /** Throws on failure — use only where the user must know delivery failed (OTP). */
 export async function sendEmail(to: string, subject: string, html: string): Promise<void> {
+  const text = htmlToText(html);
+  if (env.RESEND_API_KEY) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: env.EMAIL_FROM,
+        to: [to],
+        subject,
+        html,
+        text,
+      }),
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new Error(`Resend API ${res.status}: ${detail}`);
+    }
+    return;
+  }
+
   await transporter.sendMail({
     from: env.EMAIL_FROM,
     to,
     subject,
-    text: htmlToText(html),
+    text,
     html,
   });
 }
