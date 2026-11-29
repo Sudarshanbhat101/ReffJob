@@ -1,0 +1,102 @@
+openapi: 3.0.3
+info:
+  title: RefJobb API
+  version: 1.0.0
+  description: Referral management platform API
+servers:
+  - url: http://localhost:5000
+    description: Local development
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/auth/signup:
+    post:
+      summary: Student/Alumni signup (sends OTP)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, role, companyOrCollege]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string }
+                role: { type: string, enum: [student, alumni] }
+                companyOrCollege: { type: string }
+      responses:
+        '202':
+          description: OTP sent
+  /api/auth/login:
+    post:
+      summary: Login (admin password or student/alumni OTP as password)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Authenticated
+  /api/auth/admin/login:
+    post:
+      summary: Admin email/password login
+  /api/auth/otp/request:
+    post:
+      summary: Request OTP
+  /api/auth/otp/verify:
+    post:
+      summary: Verify OTP and receive tokens
+  /api/jobs:
+    get:
+      summary: List job openings
+    post:
+      summary: Alumni post job
+      security: [{ bearerAuth: [] }]
+  /api/referrals:
+    get:
+      summary: List referrals (role-filtered)
+      security: [{ bearerAuth: [] }]
+    post:
+      summary: Student submit referral
+      security: [{ bearerAuth: [] }]
+  /api/referrals/{id}:
+    put:
+      summary: Alumni update referral status
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+  /api/admin/stats:
+    get:
+      summary: Admin dashboard stats
+      security: [{ bearerAuth: [] }]
+  /api/admin/b2b:
+    get:
+      summary: List B2B leads
+      security: [{ bearerAuth: [] }]
+  /api/b2b:
+    post:
+      summary: Submit college partnership lead
+  /api/v1/cv/upload:
+    post:
+      summary: Upload student CV (PDF)
+      security: [{ bearerAuth: [] }]
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

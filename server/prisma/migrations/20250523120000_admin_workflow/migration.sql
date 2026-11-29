@@ -1,0 +1,74 @@
+-- Replace WorkflowState enum with admin workflow states
+CREATE TYPE "WorkflowState_new" AS ENUM (
+  'REQUESTED',
+  'ADMIN_REVIEW',
+  'ADMIN_VERIFIED',
+  'FORWARDED_TO_ALUMNI',
+  'ALUMNI_REVIEW',
+  'REFERRED',
+  'IMPROVEMENT_REQUIRED',
+  'REJECTED',
+  'CLOSED'
+);
+
+ALTER TABLE "referral_requests" ADD COLUMN IF NOT EXISTS "verifiedByAdminId" TEXT;
+ALTER TABLE "referral_requests" ADD COLUMN IF NOT EXISTS "verifiedAt" TIMESTAMP(3);
+ALTER TABLE "referral_requests" ADD COLUMN IF NOT EXISTS "rejectedByAdminId" TEXT;
+ALTER TABLE "referral_requests" ADD COLUMN IF NOT EXISTS "rejectedAt" TIMESTAMP(3);
+ALTER TABLE "referral_requests" ADD COLUMN IF NOT EXISTS "forwardedAt" TIMESTAMP(3);
+ALTER TABLE "referral_requests" ADD COLUMN IF NOT EXISTS "adminNote" TEXT;
+
+ALTER TABLE "referral_requests" ALTER COLUMN "currentState" DROP DEFAULT;
+
+ALTER TABLE "referral_requests"
+  ALTER COLUMN "currentState" TYPE "WorkflowState_new"
+  USING (
+    CASE "currentState"::text
+      WHEN 'CREATED' THEN 'REQUESTED'
+      WHEN 'SUBMITTED' THEN 'ADMIN_REVIEW'
+      WHEN 'UNDER_REVIEW' THEN 'ADMIN_REVIEW'
+      WHEN 'ALUMNI_ASSIGNED' THEN 'FORWARDED_TO_ALUMNI'
+      WHEN 'REVIEWING' THEN 'ALUMNI_REVIEW'
+      WHEN 'REFERRED' THEN 'REFERRED'
+      WHEN 'REJECTED' THEN 'REJECTED'
+      WHEN 'FEEDBACK_GIVEN' THEN 'IMPROVEMENT_REQUIRED'
+      ELSE 'ADMIN_REVIEW'
+    END::"WorkflowState_new"
+  );
+
+ALTER TABLE "workflow_states"
+  ALTER COLUMN "fromState" TYPE "WorkflowState_new"
+  USING (
+    CASE "fromState"::text
+      WHEN 'CREATED' THEN 'REQUESTED'
+      WHEN 'SUBMITTED' THEN 'ADMIN_REVIEW'
+      WHEN 'UNDER_REVIEW' THEN 'ADMIN_REVIEW'
+      WHEN 'ALUMNI_ASSIGNED' THEN 'FORWARDED_TO_ALUMNI'
+      WHEN 'REVIEWING' THEN 'ALUMNI_REVIEW'
+      WHEN 'REFERRED' THEN 'REFERRED'
+      WHEN 'REJECTED' THEN 'REJECTED'
+      WHEN 'FEEDBACK_GIVEN' THEN 'IMPROVEMENT_REQUIRED'
+      ELSE NULL
+    END::"WorkflowState_new"
+  );
+
+ALTER TABLE "workflow_states"
+  ALTER COLUMN "toState" TYPE "WorkflowState_new"
+  USING (
+    CASE "toState"::text
+      WHEN 'CREATED' THEN 'REQUESTED'
+      WHEN 'SUBMITTED' THEN 'ADMIN_REVIEW'
+      WHEN 'UNDER_REVIEW' THEN 'ADMIN_REVIEW'
+      WHEN 'ALUMNI_ASSIGNED' THEN 'FORWARDED_TO_ALUMNI'
+      WHEN 'REVIEWING' THEN 'ALUMNI_REVIEW'
+      WHEN 'REFERRED' THEN 'REFERRED'
+      WHEN 'REJECTED' THEN 'REJECTED'
+      WHEN 'FEEDBACK_GIVEN' THEN 'IMPROVEMENT_REQUIRED'
+      ELSE 'ADMIN_REVIEW'
+    END::"WorkflowState_new"
+  );
+
+DROP TYPE "WorkflowState";
+ALTER TYPE "WorkflowState_new" RENAME TO "WorkflowState";
+
+ALTER TABLE "referral_requests" ALTER COLUMN "currentState" SET DEFAULT 'REQUESTED';

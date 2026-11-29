@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: refjobb-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: refjobb
+      POSTGRES_PASSWORD: refjobb_dev
+      POSTGRES_DB: refjobb
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U refjobb -d refjobb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: refjobb-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: refjobb-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: refjobb-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://refjobb:refjobb_dev@postgres:5432/refjobb?schema=public
+      AI_SERVICE_URL: http://ai-service:8000
+      SEED_ON_BOOT: "true"
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  postgres_data:
+  uploads_data:

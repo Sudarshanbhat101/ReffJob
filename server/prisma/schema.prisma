@@ -1,0 +1,374 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  student
+  alumni
+  admin
+}
+
+enum WorkflowState {
+  REQUESTED
+  ADMIN_REVIEW
+  ADMIN_VERIFIED
+  FORWARDED_TO_ALUMNI
+  ALUMNI_REVIEW
+  REFERRED
+  IMPROVEMENT_REQUIRED
+  REJECTED
+  CLOSED
+}
+
+enum OtpPurpose {
+  student_signup
+  student_login
+  student_password_reset
+  student_change_password
+  alumni_signup
+  alumni_login
+  alumni_password_reset
+  alumni_change_password
+}
+
+model Student {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  college         String
+  emailVerified   Boolean   @default(false)
+  passwordHash    String?
+  passwordUpdatedAt DateTime?
+  usn             String?   @unique
+  branch          String?
+  batchYear       Int?
+  phone           String?
+  skills          String?
+  linkedinUrl     String?
+  source          String    @default("signup")
+  isPreapproved   Boolean   @default(false)
+  emailNotifications Boolean @default(true)
+  extraInterviews Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+
+  referralRequests  ReferralRequest[]
+  uploadedCvs       UploadedCv[]
+  notifications     Notification[]
+  cvAnalyses        CvAnalysis[]
+  interviewSessions InterviewSession[]
+
+  @@index([email])
+  @@index([deletedAt])
+  @@map("students")
+}
+
+model Alumni {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  company         String
+  emailVerified   Boolean   @default(false)
+  passwordHash    String?
+  passwordUpdatedAt DateTime?
+  acceptingRefs   Boolean   @default(true)
+  designation     String?
+  batchYear       Int?
+  linkedinUrl     String?
+  location        String?
+  domain          String?
+  source          String    @default("signup")
+  isPreapproved   Boolean   @default(false)
+  verifiedByAdmin Boolean   @default(false)
+  verifiedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+
+  jobLinks         JobLink[]
+  assignedRequests ReferralRequest[] @relation("AssignedAlumni")
+
+  @@index([email])
+  @@index([deletedAt])
+  @@map("alumni")
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  auditLogs AuditLog[]
+
+  @@index([email])
+  @@map("admins")
+}
+
+model ReferralRequest {
+  id               String         @id @default(cuid())
+  studentId        String
+  assignedAlumniId String?
+  jobUrl           String
+  normalizedJobUrl String?
+  jobSource        String         @default("manual")
+  jobCompany       String
+  jobTitle         String
+  jobLocation      String?
+  jobDescription   String?
+  resumeLink       String?
+  uploadedCvId     String?
+  message          String?
+  studentNote      String?
+  matchScore       Int?
+  matchDetails     Json?
+  outcome          String?
+  outcomeNote      String?
+  outcomeAt        DateTime?
+  feedback         String?
+  adminNote        String?
+  reviewComment    String?
+  verifiedByAdminId String?
+  verifiedAt       DateTime?
+  rejectedByAdminId String?
+  rejectedAt       DateTime?
+  forwardedAt      DateTime?
+  currentState     WorkflowState  @default(ADMIN_REVIEW)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  deletedAt        DateTime?
+
+  student        Student          @relation(fields: [studentId], references: [id])
+  assignedAlumni Alumni?          @relation("AssignedAlumni", fields: [assignedAlumniId], references: [id])
+  uploadedCv     UploadedCv?      @relation(fields: [uploadedCvId], references: [id])
+  workflowStates WorkflowStateLog[]
+
+  @@index([studentId])
+  @@index([assignedAlumniId])
+  @@index([currentState])
+  @@index([deletedAt])
+  @@map("referral_requests")
+}
+
+model WorkflowStateLog {
+  id        String        @id @default(cuid())
+  requestId String
+  fromState WorkflowState?
+  toState   WorkflowState
+  actorType String
+  actorId   String?
+  note      String?
+  createdAt DateTime      @default(now())
+
+  request ReferralRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@map("workflow_states")
+}
+
+model JobLink {
+  id             String    @id @default(cuid())
+  alumniId       String
+  company        String
+  title          String
+  location       String?
+  type           String?
+  skills         String?
+  experience     String?
+  url            String?
+  normalizedUrl  String?
+  source         String    @default("custom")
+  description    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+
+  alumni Alumni @relation(fields: [alumniId], references: [id])
+
+  @@index([alumniId])
+  @@index([deletedAt])
+  @@map("job_links")
+}
+
+model UploadedCv {
+  id           String    @id @default(cuid())
+  studentId    String
+  storageKey   String
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  deletedAt    DateTime?
+
+  student   Student           @relation(fields: [studentId], references: [id])
+  requests  ReferralRequest[]
+  analyses  CvAnalysis[]
+
+  @@index([studentId, isActive])
+  @@map("uploaded_cvs")
+}
+
+model B2bLead {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  college   String
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([createdAt])
+  @@map("b2b_leads")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  studentId String
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id])
+
+  @@index([studentId])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  adminId    String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  admin Admin? @relation(fields: [adminId], references: [id])
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model OtpSession {
+  id         String     @id @default(cuid())
+  email      String
+  purpose    OtpPurpose
+  codeHash   String
+  attempts   Int        @default(0)
+  expiresAt  DateTime
+  verifiedAt DateTime?
+  createdAt  DateTime   @default(now())
+
+  @@index([email, purpose])
+  @@index([expiresAt])
+  @@map("otp_sessions")
+}
+
+model AuthSession {
+  id               String    @id @default(cuid())
+  userId           String
+  role             UserRole
+  refreshTokenHash String
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([userId, role])
+  @@index([refreshTokenHash])
+  @@map("auth_sessions")
+}
+
+model SystemConfig {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("system_config")
+}
+
+enum InterviewStatus {
+  ACTIVE
+  COMPLETED
+  EXPIRED
+}
+
+model CvAnalysis {
+  id            String    @id @default(cuid())
+  studentId     String
+  uploadedCvId  String?
+  score         Int
+  breakdown     Json
+  skills        Json
+  profile       Json?
+  strengths     Json
+  issues        Json
+  suggestions   Json
+  aiSuggestions Json?
+  summary       String?
+  engine        String    @default("rules")
+  createdAt     DateTime  @default(now())
+
+  student    Student     @relation(fields: [studentId], references: [id])
+  uploadedCv UploadedCv? @relation(fields: [uploadedCvId], references: [id])
+  sessions   InterviewSession[]
+
+  @@index([studentId, createdAt])
+  @@map("cv_analyses")
+}
+
+model InterviewSession {
+  id            String          @id @default(cuid())
+  studentId     String
+  cvAnalysisId  String?
+  status        InterviewStatus @default(ACTIVE)
+  timeLimitSec  Int             @default(1200)
+  startedAt     DateTime        @default(now())
+  endedAt       DateTime?
+  overallScore  Int?
+  report        Json?
+  engine        String          @default("rules")
+  createdAt     DateTime        @default(now())
+
+  student    Student         @relation(fields: [studentId], references: [id])
+  cvAnalysis CvAnalysis?     @relation(fields: [cvAnalysisId], references: [id])
+  turns      InterviewTurn[]
+
+  @@index([studentId, status])
+  @@map("interview_sessions")
+}
+
+model InterviewTurn {
+  id             String    @id @default(cuid())
+  sessionId      String
+  idx            Int
+  topic          String
+  difficulty     String
+  questionId     String?
+  question       String
+  expectedPoints Json?
+  answer         String?
+  score          Float?
+  feedback       Json?
+  answerSeconds  Int?
+  askedAt        DateTime  @default(now())
+  answeredAt     DateTime?
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, idx])
+  @@index([sessionId])
+  @@map("interview_turns")
+}
