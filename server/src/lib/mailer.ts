@@ -26,6 +26,29 @@ function htmlToText(html: string): string {
 /** Throws on failure — use only where the user must know delivery failed (OTP). */
 export async function sendEmail(to: string, subject: string, html: string): Promise<void> {
   const text = htmlToText(html);
+  if (env.GMAIL_WEBHOOK_URL) {
+    const res = await fetch(env.GMAIL_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        to,
+        subject,
+        html,
+        text,
+        secret: env.GMAIL_WEBHOOK_SECRET || '',
+      }),
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new Error(`Gmail webhook ${res.status}: ${detail}`);
+    }
+    const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+    if (data && data.ok === false) {
+      throw new Error(`Gmail webhook error: ${data.error || 'unknown error'}`);
+    }
+    return;
+  }
+
   if (env.RESEND_API_KEY) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

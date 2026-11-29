@@ -82,6 +82,10 @@ services:
         value: RefJobb <noreply@refjobb.local>
       - key: RESEND_API_KEY
         sync: false
+      - key: GMAIL_WEBHOOK_URL
+        sync: false
+      - key: GMAIL_WEBHOOK_SECRET
+        sync: false
       - key: STORAGE_DRIVER
         value: local
       - key: UPLOAD_DIR

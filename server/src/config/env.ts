@@ -22,6 +22,8 @@ const envSchema = z.object({
   SMTP_PASS: z.string().optional(),
   EMAIL_FROM: z.string(),
   RESEND_API_KEY: z.string().optional(),
+  GMAIL_WEBHOOK_URL: z.string().optional(),
+  GMAIL_WEBHOOK_SECRET: z.string().optional(),
   ADMIN_EMAIL: z.string().email(),
   ADMIN_PASSWORD: z.string().min(8),
   /** Comma-separated email domains allowed to sign up (students AND alumni). */
