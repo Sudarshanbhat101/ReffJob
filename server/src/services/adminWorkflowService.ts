@@ -128,8 +128,8 @@ export async function getAdminRequestDetail(id: string) {
 
 export async function listAlumniForAssignment(company?: string) {
   const alumni = await prisma.alumni.findMany({
-    where: { deletedAt: null, acceptingRefs: true },
-    orderBy: [{ verifiedByAdmin: 'desc' }, { name: 'asc' }],
+    where: { deletedAt: null },
+    orderBy: [{ acceptingRefs: 'desc' }, { verifiedByAdmin: 'desc' }, { name: 'asc' }],
   });
   if (!company?.trim()) return alumni;
   const c = company.trim().toLowerCase();
@@ -241,9 +241,9 @@ export async function forwardRequest(
   }
 
   const alumni = await prisma.alumni.findFirst({
-    where: { id: alumniId, deletedAt: null, acceptingRefs: true },
+    where: { id: alumniId, deletedAt: null },
   });
-  if (!alumni) throw new Error('Alumni not found or not accepting referrals');
+  if (!alumni) throw new Error('Alumni not found');
 
   const now = new Date();
   const updated = await prisma.$transaction(async (tx) => {

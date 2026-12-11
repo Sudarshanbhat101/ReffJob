@@ -47,7 +47,7 @@ export async function getAlumniList(req: AuthRequest, res: Response) {
       id: a.id,
       name: a.name,
       company: a.company,
-      label: `${a.name} · ${a.company}${a.verifiedByAdmin ? '' : ' (Unverified)'}`,
+      label: `${a.name} · ${a.company}${a.verifiedByAdmin ? '' : ' (Unverified)'}${a.acceptingRefs ? '' : ' (Paused)'}`,
     }))
   );
 }
