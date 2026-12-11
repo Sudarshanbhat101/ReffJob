@@ -297,12 +297,14 @@ const Login = () => {
       <div style={{ width: '100%', maxWidth: '520px', position: 'relative', zIndex: 10 }}>
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem', marginBottom: '1.5rem' }}>
-            <div
+            <img
+              src="/reffjob-logo.svg"
+              alt="ReffJob logo"
               style={{
                 width: '40px',
                 height: '40px',
-                background: 'linear-gradient(135deg, var(--accent), var(--accent-purple))',
                 borderRadius: '10px',
+                boxShadow: '0 4px 10px rgba(37, 99, 235, 0.2)',
               }}
             />
             <span style={{ fontSize: '1.8rem', fontWeight: '800', letterSpacing: '-0.05em', color: 'var(--text-primary)' }}>
