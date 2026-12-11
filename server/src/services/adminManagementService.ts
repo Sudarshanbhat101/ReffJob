@@ -55,6 +55,28 @@ export async function updateAlumniAdmin(
   return updated;
 }
 
+export async function clearAllAlumniAdmin(adminId: string) {
+  const result = await prisma.$transaction(async (tx) => {
+    await tx.referralRequest.updateMany({
+      where: { assignedAlumniId: { not: null } },
+      data: { assignedAlumniId: null },
+    });
+    await tx.jobLink.deleteMany({});
+    const deleted = await tx.alumni.deleteMany({});
+    await tx.auditLog.create({
+      data: {
+        adminId,
+        action: 'clear_all_alumni',
+        entityType: 'alumni',
+        entityId: 'all',
+        metadata: { deletedCount: deleted.count },
+      },
+    });
+    return deleted;
+  });
+  return { deletedCount: result.count };
+}
+
 export async function listStudentsAdmin(q: string) {
   const rows = await prisma.student.findMany({
     where: {

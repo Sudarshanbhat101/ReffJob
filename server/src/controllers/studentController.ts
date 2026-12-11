@@ -166,6 +166,7 @@ export async function postResume(req: AuthRequest, res: Response) {
       originalName: stored.originalName,
       mimeType: stored.mimeType,
       sizeBytes: stored.sizeBytes,
+      fileData: file.buffer,
       isActive: true,
     },
   });

@@ -206,6 +206,7 @@ model UploadedCv {
   originalName String
   mimeType     String
   sizeBytes    Int
+  fileData     Bytes?
   isActive     Boolean   @default(true)
   createdAt    DateTime  @default(now())
   deletedAt    DateTime?

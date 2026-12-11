@@ -1,7 +1,7 @@
 import type { Response } from 'express';
 import type { AuthRequest } from '../middlewares/auth.js';
 import {
-  listAlumniDirectory, updateAlumniAdmin, listStudentsAdmin, setExtraInterviews, getAnalytics,
+  listAlumniDirectory, updateAlumniAdmin, clearAllAlumniAdmin, listStudentsAdmin, setExtraInterviews, getAnalytics,
 } from '../services/adminManagementService.js';
 import { paramId } from '../utils/params.js';
 
@@ -14,6 +14,10 @@ export async function getAlumniDirectory(req: AuthRequest, res: Response) {
 export async function patchAlumni(req: AuthRequest, res: Response) {
   const { verified, acceptingRefs, deactivate } = req.body as { verified?: boolean; acceptingRefs?: boolean; deactivate?: boolean };
   res.json(await updateAlumniAdmin(req.auth!.sub, paramId(req), { verified, acceptingRefs, deactivate }));
+}
+
+export async function deleteAllAlumni(req: AuthRequest, res: Response) {
+  res.json(await clearAllAlumniAdmin(req.auth!.sub));
 }
 
 export async function getStudentsAdmin(req: AuthRequest, res: Response) {

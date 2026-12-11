@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { ReferralContext } from '../../context/ReferralContext';
-import { Search, ShieldCheck, ShieldOff, UserX } from 'lucide-react';
+import { Search, ShieldCheck, ShieldOff, UserX, Trash2 } from 'lucide-react';
 
 const AdminAlumniPanel = () => {
-  const { fetchAlumniDirectory, updateAlumniAdmin } = useContext(ReferralContext);
+  const { fetchAlumniDirectory, updateAlumniAdmin, clearAllAlumniAdmin } = useContext(ReferralContext);
   const [rows, setRows] = useState([]);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('all');
@@ -49,6 +49,25 @@ const AdminAlumniPanel = () => {
             <option value="verified">Verified</option>
             <option value="pending">Pending verification</option>
           </select>
+          {rows.length > 0 && (
+            <button
+              type="button"
+              disabled={busyId === 'all'}
+              onClick={async () => {
+                if (!window.confirm('Delete ALL alumni accounts and signups? This cannot be undone.')) return;
+                setBusyId('all');
+                try {
+                  await clearAllAlumniAdmin();
+                  await load();
+                } finally {
+                  setBusyId(null);
+                }
+              }}
+              style={{ background: 'none', border: '1px solid rgba(239,68,68,0.4)', color: '#ef4444', borderRadius: '10px', padding: '0.5rem 0.9rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: '700', fontSize: '0.85rem' }}
+            >
+              <Trash2 size={14} /> Clear All Alumni
+            </button>
+          )}
         </div>
       </div>
 

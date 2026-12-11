@@ -29,6 +29,7 @@ export async function uploadCv(req: AuthRequest, res: Response) {
       originalName: stored.originalName,
       mimeType: stored.mimeType,
       sizeBytes: stored.sizeBytes,
+      fileData: file.buffer,
       isActive: true,
     },
   });
@@ -61,7 +62,7 @@ export async function downloadCv(req: AuthRequest, res: Response) {
   }
 
   try {
-    const data = await readStoredFile(cv.storageKey);
+    const data = cv.fileData ? Buffer.from(cv.fileData) : await readStoredFile(cv.storageKey);
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${safeFileName(cv.originalName)}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');

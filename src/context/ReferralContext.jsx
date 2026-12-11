@@ -583,6 +583,12 @@ export const ReferralProvider = ({ children }) => {
     return readJson(res);
   };
 
+  const clearAllAlumniAdmin = async () => {
+    const res = await apiFetch('/admin/alumni-directory', { method: 'DELETE' });
+    if (!res.ok) await parseError(res);
+    return readJson(res);
+  };
+
   const fetchStudentsAdmin = async (q = '') => {
     const res = await apiFetch(`/admin/students?q=${encodeURIComponent(q)}`);
     if (!res.ok) await parseError(res);
@@ -666,6 +672,7 @@ export const ReferralProvider = ({ children }) => {
         fetchAdminAnalytics,
         fetchAlumniDirectory,
         updateAlumniAdmin,
+        clearAllAlumniAdmin,
         fetchStudentsAdmin,
         setStudentExtraInterviews,
         importCsv,

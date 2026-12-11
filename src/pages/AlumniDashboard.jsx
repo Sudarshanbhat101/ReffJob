@@ -165,7 +165,7 @@ const AlumniDashboard = () => {
                         </div>
                       )}
                       <div style={{ display: 'flex', gap: '1.5rem' }}>
-                        <button type="button" onClick={() => openProtectedPdf(req.resume, 'resume.pdf')} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', fontWeight: '700', color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer' }}>
+                        <button type="button" onClick={() => openProtectedPdf(req.resume, 'resume.pdf').catch((err) => alert(err.message || 'Could not open resume'))} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', fontWeight: '700', color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer' }}>
                           <FileText size={18} /> View Candidate Resume
                         </button>
                       </div>

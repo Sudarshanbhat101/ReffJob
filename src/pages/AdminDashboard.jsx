@@ -383,7 +383,7 @@ const AdminDashboard = () => {
                           <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                             <button
                               type="button"
-                              onClick={() => openProtectedPdf(detail.resume.previewUrl, detail.resume.fileName || 'resume.pdf')}
+                              onClick={() => openProtectedPdf(detail.resume.previewUrl, detail.resume.fileName || 'resume.pdf').catch((err) => showToast(err.message || 'Could not open resume', 'error'))}
                               className="btn-blue"
                               style={{ padding: '0.5rem 1rem', fontSize: '0.85rem', cursor: 'pointer' }}
                             >
@@ -391,7 +391,7 @@ const AdminDashboard = () => {
                             </button>
                             <button
                               type="button"
-                              onClick={() => openProtectedPdf(detail.resume.downloadUrl, detail.resume.fileName || 'resume.pdf')}
+                              onClick={() => openProtectedPdf(detail.resume.downloadUrl, detail.resume.fileName || 'resume.pdf').catch((err) => showToast(err.message || 'Could not open resume', 'error'))}
                               className="form-input"
                               style={{ width: 'auto', padding: '0.5rem 1rem', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer' }}
                             >

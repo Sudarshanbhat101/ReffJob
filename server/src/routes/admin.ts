@@ -17,6 +17,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import {
   getAlumniDirectory,
   patchAlumni,
+  deleteAllAlumni,
   getStudentsAdmin,
   patchStudentInterviews,
   getAdminAnalytics,
@@ -42,6 +43,7 @@ router.get('/analytics', asyncHandler(getAdminAnalytics));
 
 router.get('/alumni-directory', asyncHandler(getAlumniDirectory));
 router.patch('/alumni-directory/:id', asyncHandler(patchAlumni));
+router.delete('/alumni-directory', asyncHandler(deleteAllAlumni));
 
 router.get('/students', asyncHandler(getStudentsAdmin));
 router.patch('/students/:id/interviews', asyncHandler(patchStudentInterviews));

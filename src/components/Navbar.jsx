@@ -55,10 +55,7 @@ const Navbar = () => {
         {currentUser ? (
           <Link to={getDashboardPath()} style={{ fontSize: '0.95rem', fontWeight: '700', color: 'var(--accent)', transition: 'color 0.2s' }}>My Dashboard</Link>
         ) : (
-          <>
-            <Link to="/login" style={{ fontSize: '0.95rem', fontWeight: '500', color: 'var(--text-secondary)', transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = 'var(--accent)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-secondary)'}>Referrals</Link>
-            <Link to="/login" style={{ fontSize: '0.95rem', fontWeight: '500', color: 'var(--text-secondary)', transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = 'var(--accent)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-secondary)'}>Network</Link>
-          </>
+          <Link to="/login" style={{ fontSize: '0.95rem', fontWeight: '500', color: 'var(--text-secondary)', transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = 'var(--accent)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-secondary)'}>Referrals</Link>
         )}
         {/* Outreach module removed */}
       </div>
