@@ -339,3 +339,9 @@ button {
   transition: transform 0.15s cubic-bezier(0.1, 1, 0.2, 1);
 }
 
+/* Hide browser-native password reveal icon since inputs have custom Eye toggle */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
