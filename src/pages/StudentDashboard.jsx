@@ -111,6 +111,14 @@ const StudentDashboard = () => {
     return () => clearTimeout(t);
   }, [search]);
 
+  const handleOpenPdf = async (url, fileName) => {
+    try {
+      await openProtectedPdf(url, fileName);
+    } catch (err) {
+      setToast({ msg: err.message || 'Could not open resume.', type: 'error' });
+    }
+  };
+
   const handleResumeUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -259,7 +267,7 @@ const StudentDashboard = () => {
                         {req.resume && (
                           <button
                             type="button"
-                            onClick={() => openProtectedPdf(req.resume, 'resume.pdf')}
+                            onClick={() => handleOpenPdf(req.resume, 'resume.pdf')}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent)', fontWeight: '700', fontSize: '0.9rem', background: 'none', border: 'none', cursor: 'pointer', width: 'fit-content' }}
                           >
                             <FileText size={16} /> View CV
@@ -338,7 +346,7 @@ const StudentDashboard = () => {
                     <div style={{ display: 'flex', gap: '0.75rem' }}>
                       <button
                         type="button"
-                        onClick={() => openProtectedPdf(resume.downloadUrl, resume.originalName)}
+                        onClick={() => handleOpenPdf(resume.downloadUrl, resume.originalName)}
                         className="btn-outline-purple"
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}
                       >

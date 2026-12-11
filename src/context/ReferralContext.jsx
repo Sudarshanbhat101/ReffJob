@@ -281,7 +281,16 @@ export const ReferralProvider = ({ children }) => {
 
   const openProtectedPdf = async (downloadUrl, fileName = 'resume.pdf') => {
     if (!authToken) throw new Error('Authentication required');
-    const res = await apiFetch(downloadUrl.replace(API_BASE_URL, ''));
+    if (!downloadUrl) throw new Error('Resume URL is missing');
+    let path = downloadUrl;
+    if (!path.startsWith('http')) {
+      if (path.startsWith(API_BASE_URL)) {
+        path = path.slice(API_BASE_URL.length);
+      } else if (API_BASE_URL.endsWith('/api') && path.startsWith('/api/')) {
+        path = path.slice('/api'.length);
+      }
+    }
+    const res = await apiFetch(path);
     if (!res.ok) await parseError(res);
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
@@ -322,9 +331,16 @@ export const ReferralProvider = ({ children }) => {
     return readJson(res);
   };
 
+  const toQueryString = (params = {}) => {
+    const entries = Object.entries(params).filter(
+      ([, v]) => v !== undefined && v !== null && v !== ''
+    );
+    return new URLSearchParams(entries).toString();
+  };
+
   const fetchStudentRequests = async (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
-    const res = await apiFetch(`/student/requests?${qs}`);
+    const qs = toQueryString(params);
+    const res = await apiFetch(qs ? `/student/requests?${qs}` : '/student/requests');
     if (!res.ok) await parseError(res);
     return readJson(res);
   };
@@ -555,8 +571,8 @@ export const ReferralProvider = ({ children }) => {
   };
 
   const fetchAlumniDirectory = async (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
-    const res = await apiFetch(`/admin/alumni-directory?${qs}`);
+    const qs = toQueryString(params);
+    const res = await apiFetch(qs ? `/admin/alumni-directory?${qs}` : '/admin/alumni-directory');
     if (!res.ok) await parseError(res);
     return readJson(res);
   };
