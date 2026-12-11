@@ -345,3 +345,76 @@ input[type="password"]::-ms-clear {
   display: none;
 }
 
+/* Mobile-only responsive layout (preserves desktop/laptop unchanged) */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 4rem 0 !important;
+  }
+
+  .glass-card {
+    padding: 1.5rem !important;
+  }
+
+  .floating-badge,
+  .cursor-glow {
+    display: none !important;
+  }
+
+  .navbar {
+    padding: 0.75rem 1rem !important;
+    flex-wrap: wrap !important;
+    gap: 0.6rem !important;
+  }
+
+  .navbar-links {
+    position: static !important;
+    transform: none !important;
+    order: 3 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 1.25rem !important;
+    padding: 0.45rem 1rem !important;
+  }
+
+  .navbar-username {
+    display: none !important;
+  }
+
+  .hero-section {
+    min-height: auto !important;
+    padding: 8.5rem 1.25rem 4rem !important;
+  }
+
+  .dashboard-page {
+    padding: 8.5rem 1rem 3rem !important;
+  }
+
+  .grid-4,
+  .grid-2-split,
+  .grid-2-faq,
+  .grid-3-footer,
+  .grid-request-card {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .impact-feature-card {
+    grid-column: span 1 !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  .card-side-col,
+  .card-side-col-sm {
+    border-left: none !important;
+    border-top: 1px solid var(--border) !important;
+    padding-left: 0 !important;
+    padding-top: 1.25rem !important;
+    align-items: flex-start !important;
+  }
+
+  .home-section-title {
+    font-size: 2rem !important;
+  }
+}
+

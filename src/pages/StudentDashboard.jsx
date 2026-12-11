@@ -242,7 +242,7 @@ const StudentDashboard = () => {
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                   {requestList.map((req) => (
-                    <div key={req.id} className="glass-card" style={{ padding: '2rem', background: '#ffffff', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', alignItems: 'center' }}>
+                    <div key={req.id} className="glass-card grid-request-card" style={{ padding: '2rem', background: '#ffffff', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', alignItems: 'center' }}>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                           <span style={{ fontSize: '0.8rem', fontWeight: '800', padding: '0.35rem 0.8rem', background: 'var(--accent-purple-glow)', color: 'var(--accent-purple)', borderRadius: '6px' }}>
@@ -305,7 +305,7 @@ const StudentDashboard = () => {
                           )
                         )}
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', borderLeft: '1px solid var(--border)', paddingLeft: '2rem' }}>
+                      <div className="card-side-col-sm" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', borderLeft: '1px solid var(--border)', paddingLeft: '2rem' }}>
                         <StatusBadge status={req.status} />
                       </div>
                     </div>

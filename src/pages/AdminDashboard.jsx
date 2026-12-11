@@ -191,7 +191,7 @@ const AdminDashboard = () => {
   const statCards = activeTab === 'Queue' ? queueStatCards : platformStats;
 
   return (
-    <div style={{ minHeight: '100vh', padding: '8rem 4rem 6rem', position: 'relative' }}>
+    <div className="dashboard-page" style={{ minHeight: '100vh', padding: '8rem 4rem 6rem', position: 'relative' }}>
       <div className="glowing-blob-container">
         <div className="glowing-blob blob-blue blob-float-1" style={{ top: '-10%', left: '-10%' }} />
         <div className="glowing-blob blob-violet blob-float-2" style={{ bottom: '-10%', right: '-10%' }} />
@@ -212,7 +212,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', marginBottom: '5rem' }}>
+        <div className="grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', marginBottom: '5rem' }}>
           {statCards.map((stat, i) => {
             const Icon = stat.icon;
             return (
@@ -299,7 +299,7 @@ const AdminDashboard = () => {
                 ))}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: '2rem', alignItems: 'start' }}>
+              <div className="grid-2-split" style={{ display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: '2rem', alignItems: 'start' }}>
                 <div className="glass-card" style={{ padding: '1.5rem', background: '#ffffff' }}>
                   <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '1.25rem' }}>
                     Requests ({requestList.length})
@@ -391,7 +391,7 @@ const AdminDashboard = () => {
                             </button>
                             <button
                               type="button"
-                              onClick={() => openProtectedPdf(detail.resume.downloadUrl, detail.resume.fileName || 'resume.pdf').catch((err) => showToast(err.message || 'Could not open resume', 'error'))}
+                              onClick={() => openProtectedPdf(detail.resume.downloadUrl, detail.resume.fileName || 'resume.pdf', { download: true }).catch((err) => showToast(err.message || 'Could not download resume', 'error'))}
                               className="form-input"
                               style={{ width: 'auto', padding: '0.5rem 1rem', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer' }}
                             >

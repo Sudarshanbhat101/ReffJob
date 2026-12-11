@@ -1,10 +1,8 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Zap, Mail, Phone, MapPin } from 'lucide-react';
 
 const Home = () => {
-  const navigate = useNavigate();
   const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
   const [rawMousePos, setRawMousePos] = React.useState({ x: -500, y: -500 });
 
@@ -102,7 +100,7 @@ const Home = () => {
       </div>
       
       {/* PAGE 1: HERO SECTION */}
-      <section style={{ 
+      <section className="hero-section" style={{ 
         minHeight: '100vh', 
         display: 'flex', 
         flexDirection: 'column', 
@@ -183,18 +181,6 @@ const Home = () => {
           >
             ReffJob helps talented people get discovered through trusted professional referrals.
           </motion.p>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2.5rem' }}
-          >
-              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                 <button className="btn-blue" onClick={() => navigate('/login')}>Student Login <ArrowRight size={18} /></button>
-                 <button className="btn-outline-purple" onClick={() => navigate('/login')}>Alumni Login</button>
-              </div>
-          </motion.div>
         </div>
       </section>
 
@@ -211,7 +197,7 @@ const Home = () => {
                 <p style={{ color: 'var(--text-secondary)' }}>Get a response within 3-4 working days directly from the hiring team's peers.</p>
              </div>
 
-             <div className="glass-card" style={{ gridColumn: 'span 2', display: 'flex', gap: '3rem', alignItems: 'center', background: '#ffffff' }}>
+             <div className="glass-card impact-feature-card" style={{ gridColumn: 'span 2', display: 'flex', gap: '3rem', alignItems: 'center', background: '#ffffff' }}>
                 <div style={{ flex: 1 }}>
                    <h2 style={{ fontSize: '2.8rem', marginBottom: '1.5rem', lineHeight: '1.1' }}>UNLOCK <span className="orange-text">YOUR</span></h2>
                    <h2 style={{ fontSize: '2.8rem', marginBottom: '2rem', lineHeight: '1.1' }}>FIRST JOB AND INTERNSHIP WITH US!</h2>
@@ -266,7 +252,7 @@ const Home = () => {
              <h2 style={{ fontSize: '3.5rem' }}>Simple Path To Your Dream Career</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', position: 'relative' }}>
+          <div className="grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', position: 'relative' }}>
              {/* Connecting line */}
              <div style={{ position: 'absolute', top: '30%', left: '10%', right: '10%', height: '2px', borderTop: '2px dashed rgba(255,255,255,0.05)', zIndex: 0 }}></div>
              
@@ -295,7 +281,7 @@ const Home = () => {
       {/* PAGE 6: FAQ */}
       <section className="section-padding" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center' }}>
+          <div className="grid-2-faq" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center' }}>
              <div>
                 <p style={{ color: 'var(--accent)', fontWeight: '700', marginBottom: '1.5rem' }}>FAQ</p>
                 <h2 style={{ fontSize: '3rem', marginBottom: '2.5rem' }}>Got Questions? We Have Answers.</h2>
@@ -326,7 +312,7 @@ const Home = () => {
       {/* PAGE 7: FOOTER / CONTACT */}
       <footer style={{ padding: '8rem 0 4rem', borderTop: '1px solid var(--border)', background: 'var(--bg-secondary)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '4rem', marginBottom: '6rem' }}>
+          <div className="grid-3-footer" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '4rem', marginBottom: '6rem' }}>
              <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '2rem' }}>
                    <div style={{ width: '40px', height: '40px', background: 'var(--accent)', borderRadius: '8px' }}></div>

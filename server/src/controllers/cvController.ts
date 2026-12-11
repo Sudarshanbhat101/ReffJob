@@ -62,7 +62,19 @@ export async function downloadCv(req: AuthRequest, res: Response) {
   }
 
   try {
-    const data = cv.fileData ? Buffer.from(cv.fileData) : await readStoredFile(cv.storageKey);
+    let data: Buffer | null = cv.fileData ? Buffer.from(cv.fileData) : null;
+    if (!data) {
+      try {
+        data = await readStoredFile(cv.storageKey);
+      } catch {
+        const latest = await prisma.uploadedCv.findFirst({
+          where: { studentId: cv.studentId, deletedAt: null, fileData: { not: null } },
+          orderBy: { createdAt: 'desc' },
+        });
+        if (latest?.fileData) data = Buffer.from(latest.fileData);
+      }
+    }
+    if (!data) return res.status(404).json({ error: 'CV file is no longer available. Ask the student to re-upload their resume.' });
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${safeFileName(cv.originalName)}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');

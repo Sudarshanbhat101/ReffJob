@@ -83,7 +83,7 @@ const AlumniDashboard = () => {
   };
 
   return (
-    <div style={{ minHeight: '100vh', padding: '8rem 4rem 6rem', position: 'relative' }}>
+    <div className="dashboard-page" style={{ minHeight: '100vh', padding: '8rem 4rem 6rem', position: 'relative' }}>
       <div className="glowing-blob-container">
         <div className="glowing-blob blob-blue blob-float-1" style={{ top: '-10%', left: '-10%' }} />
         <div className="glowing-blob blob-violet blob-float-2" style={{ bottom: '-10%', right: '-10%' }} />
@@ -98,7 +98,7 @@ const AlumniDashboard = () => {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', marginBottom: '5rem' }}>
+        <div className="grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', marginBottom: '5rem' }}>
           {[
             { label: 'Pending Reviews', count: pendingRequests.length, desc: 'Needs action', icon: Clock, color: 'var(--accent)' },
             { label: 'Total Referred', count: referredCount, desc: 'Successfully submitted', icon: Check, color: '#22c55e' },
@@ -139,7 +139,7 @@ const AlumniDashboard = () => {
                 </div>
               ) : (
                 pendingRequests.map((req) => (
-                  <div key={req.id} className="glass-card" style={{ padding: '3rem', background: '#ffffff', display: 'grid', gridTemplateColumns: '3fr 1fr', gap: '4rem', alignItems: 'center' }}>
+                  <div key={req.id} className="glass-card grid-request-card" style={{ padding: '3rem', background: '#ffffff', display: 'grid', gridTemplateColumns: '3fr 1fr', gap: '4rem', alignItems: 'center' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
                         <span style={{ fontSize: '0.8rem', fontWeight: '800', padding: '0.35rem 0.8rem', background: 'var(--accent-glow)', color: 'var(--accent)', borderRadius: '6px' }}>{req.company} • {req.role}</span>
@@ -171,7 +171,7 @@ const AlumniDashboard = () => {
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', borderLeft: '1px solid var(--border)', paddingLeft: '4rem', gap: '1.5rem' }}>
+                    <div className="card-side-col" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', borderLeft: '1px solid var(--border)', paddingLeft: '4rem', gap: '1.5rem' }}>
                       <div style={{ textAlign: 'center' }}>
                         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em' }}>AI Match Score</p>
                         <h3 style={{ fontSize: '3rem', fontWeight: '800', color: getMatchColor(req.matchScore), marginTop: '0.2rem' }}>

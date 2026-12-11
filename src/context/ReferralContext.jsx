@@ -279,7 +279,7 @@ export const ReferralProvider = ({ children }) => {
     return data;
   };
 
-  const openProtectedPdf = async (downloadUrl, fileName = 'resume.pdf') => {
+  const openProtectedPdf = async (downloadUrl, fileName = 'resume.pdf', { download = false } = {}) => {
     if (!authToken) throw new Error('Authentication required');
     if (!downloadUrl) throw new Error('Resume URL is missing');
     let path = downloadUrl;
@@ -294,7 +294,7 @@ export const ReferralProvider = ({ children }) => {
     if (!res.ok) await parseError(res);
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
-    const win = window.open(url, '_blank', 'noopener,noreferrer');
+    const win = download ? null : window.open(url, '_blank');
     if (!win) {
       const a = document.createElement('a');
       a.href = url;

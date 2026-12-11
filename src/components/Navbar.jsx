@@ -20,7 +20,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav style={{
+    <nav className="navbar" style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -40,7 +40,7 @@ const Navbar = () => {
         <span style={{ fontSize: '1.6rem', fontWeight: '800', letterSpacing: '-0.05em', background: 'linear-gradient(135deg, #0f172a, #1e293b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>ReffJob</span>
       </Link>
 
-      <div style={{
+      <div className="navbar-links" style={{
         background: 'rgba(15, 23, 42, 0.03)',
         border: '1px solid rgba(15, 23, 42, 0.05)',
         padding: '0.5rem 1.5rem',
@@ -62,7 +62,7 @@ const Navbar = () => {
 
       {currentUser ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
-          <span style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-secondary)' }}>{currentUser.name}</span>
+          <span className="navbar-username" style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-secondary)' }}>{currentUser.name}</span>
           <button
             onClick={handleSignOut}
             className="btn-outline-purple"
