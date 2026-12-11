@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Zap, Users, Shield, Briefcase, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, Zap, Mail, Phone, MapPin } from 'lucide-react';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -141,16 +141,6 @@ const Home = () => {
 
         {/* Floating Glassmorphic Badges for cursor parallax */}
         <div 
-          className="floating-badge badge-glow-green badge-float" 
-          style={{ 
-            top: '22%', 
-            left: '12%', 
-            transform: `translate(${mousePos.x * -60}px, ${mousePos.y * -60}px)` 
-          }}
-        >
-          <span /> Google Referral Accepted
-        </div>
-        <div 
           className="floating-badge badge-glow-blue badge-float" 
           style={{ 
             bottom: '26%', 
@@ -160,17 +150,6 @@ const Home = () => {
           }}
         >
           <span /> Verified Alumni at Meta
-        </div>
-        <div 
-          className="floating-badge badge-glow-purple badge-float" 
-          style={{ 
-            top: '55%', 
-            left: '6%', 
-            transform: `translate(${mousePos.x * -35}px, ${mousePos.y * 35}px)`,
-            animationDelay: '3s'
-          }}
-        >
-          <span /> 98% Referral Response
         </div>
 
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
@@ -211,15 +190,6 @@ const Home = () => {
             transition={{ delay: 0.6 }}
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2.5rem' }}
           >
-             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ display: 'flex', marginLeft: '1rem' }}>
-                   {[1,2,3,4].map(i => (
-                     <div key={i} style={{ width: '40px', height: '40px', borderRadius: '50%', border: '3px solid var(--bg-primary)', marginLeft: '-15px', background: `url(https://i.pravatar.cc/100?img=${i+10})`, backgroundSize: 'cover', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}></div>
-                   ))}
-                </div>
-                <p style={{ fontSize: '0.95rem', fontWeight: '600', color: 'var(--text-secondary)' }}><span style={{ color: 'var(--accent)' }}>1 Lakh+</span> Students referred globally</p>
-             </div>
-             
               <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                  <button className="btn-blue" onClick={() => navigate('/login')}>Student Login <ArrowRight size={18} /></button>
                  <button className="btn-outline-purple" onClick={() => navigate('/login')}>Alumni Login</button>
@@ -239,15 +209,6 @@ const Home = () => {
                 </div>
                 <h3 style={{ fontSize: '1.4rem', marginBottom: '1rem' }}>Faster Response Rate</h3>
                 <p style={{ color: 'var(--text-secondary)' }}>Get a response within 3-4 working days directly from the hiring team's peers.</p>
-             </div>
-             
-             <div className="glass-card" style={{ gridColumn: 'span 1' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                   <div style={{ color: '#ffb800' }}><Users size={32} /></div>
-                   <h2 style={{ fontSize: '2.5rem' }}>50k+</h2>
-                </div>
-                <h3 style={{ fontSize: '1.4rem', marginBottom: '1rem' }}>Active Alumni</h3>
-                <p style={{ color: 'var(--text-secondary)' }}>Connect with verified alumni from Google, Amazon, Microsoft, and more.</p>
              </div>
 
              <div className="glass-card" style={{ gridColumn: 'span 2', display: 'flex', gap: '3rem', alignItems: 'center', background: '#ffffff' }}>
@@ -327,68 +288,6 @@ const Home = () => {
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{step.desc}</p>
                </motion.div>
              ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PAGE 5: TESTIMONIALS & COMPARISON */}
-      <section className="section-padding">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '6rem' }}>
-             <p style={{ color: 'var(--accent-purple)', fontWeight: '700', letterSpacing: '0.1em', marginBottom: '1rem' }}>HEAR FROM OUR COMMUNITY</p>
-             <h2 style={{ fontSize: '3.5rem' }}>Connecting Bright Minds With <br /> Top-Tier Professional Referrals.</h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', marginBottom: '8rem' }}>
-             {[
-               { name: 'Parth Gupta', role: 'Frontend Developer', text: 'ReffJob changed my life! I got a direct referral for Google within 2 days.', img: 'https://i.pravatar.cc/100?img=33' },
-               { name: 'Mohd Siraj', role: 'Web Developer', text: 'The alumni here are extremely supportive. They even guided me on how to improve my resume.', img: 'https://i.pravatar.cc/100?img=12' },
-               { name: 'Arjun Mehta', role: 'Alumni @ Meta', text: 'As an alumni, it\'s great to help talented students find their way into top companies.', img: 'https://i.pravatar.cc/100?img=5' }
-             ].map((test, i) => (
-               <div key={i} className="glass-card">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', marginBottom: '2rem' }}>
-                     <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: `url(${test.img})`, backgroundSize: 'cover' }}></div>
-                     <div>
-                        <h4 style={{ fontSize: '1.1rem' }}>{test.name}</h4>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{test.role}</p>
-                     </div>
-                  </div>
-                  <div style={{ display: 'flex', color: '#ffb800', marginBottom: '1.5rem' }}>
-                     {[1,2,3,4,5].map(s => <Zap key={s} size={14} fill="#ffb800" />)}
-                  </div>
-                  <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>"{test.text}"</p>
-               </div>
-             ))}
-          </div>
-
-          {/* Comparison Part */}
-          <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-             <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '4rem' }}>Why ReffJob over <span className="orange-text">Traditional</span> methods?</h2>
-             <div className="glass-card" style={{ padding: '0' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                   <thead>
-                      <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                         <th style={{ padding: '2rem', textAlign: 'left', color: 'var(--text-secondary)' }}>Feature</th>
-                         <th style={{ padding: '2rem', textAlign: 'center', background: 'rgba(255, 92, 40, 0.05)', color: 'var(--accent)' }}>ReffJob</th>
-                         <th style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>Cold Messaging / Emails</th>
-                      </tr>
-                   </thead>
-                   <tbody>
-                      {[
-                        { f: 'Response Rate', r: '95% (Guaranteed)', c: '1-5% (Random)' },
-                        { f: 'Response Time', r: '3-4 Working Days', c: 'Weeks or Never' },
-                        { f: 'Trust Level', r: 'Verified Alumni', c: 'Unknown Identity' },
-                        { f: 'Communication', r: 'Direct Dashboard', c: 'Spam Folders' }
-                      ].map((row, i) => (
-                        <tr key={i} style={{ borderBottom: i === 3 ? 'none' : '1px solid var(--border)' }}>
-                           <td style={{ padding: '2rem', fontWeight: '600' }}>{row.f}</td>
-                           <td style={{ padding: '2rem', textAlign: 'center', fontWeight: '700' }}><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}><Check size={18} color="var(--accent)" /> {row.r}</div></td>
-                           <td style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>{row.c}</td>
-                        </tr>
-                      ))}
-                   </tbody>
-                </table>
-             </div>
           </div>
         </div>
       </section>
