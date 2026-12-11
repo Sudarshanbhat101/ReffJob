@@ -359,7 +359,7 @@ export const ReferralProvider = ({ children }) => {
     const res = await apiFetch('/student/request', { method: 'POST', body: JSON.stringify(body) });
     if (!res.ok) await parseError(res);
     const data = await readJson(res);
-    await fetchReferrals();
+    void fetchReferrals();
     return { data };
   };
 
@@ -370,7 +370,7 @@ export const ReferralProvider = ({ children }) => {
     });
     if (!res.ok) await parseError(res);
     const data = await readJson(res);
-    await fetchReferrals();
+    void fetchReferrals();
     return data;
   };
 

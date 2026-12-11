@@ -15,6 +15,6 @@ export async function notifyStudent(
     select: { email: true, emailNotifications: true },
   });
   if (student?.emailNotifications) {
-    await sendEmailSafe(student.email, email.subject, email.html);
+    void sendEmailSafe(student.email, email.subject, email.html);
   }
 }

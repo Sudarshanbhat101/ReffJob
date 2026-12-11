@@ -40,7 +40,7 @@ export async function computeMatchForRequest(
     const res = await aiRequest<{ score: number; matched: string[]; missing: string[]; role_family?: string }>('/v1/match', {
       method: 'POST',
       json: { skills, job_title: jobTitle, job_description: jobDescription ?? '', cv_score: analysis.score },
-      timeoutMs: 8000,
+      timeoutMs: 2500,
     });
     return {
       score: Math.round(res.score),

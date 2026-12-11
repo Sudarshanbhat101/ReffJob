@@ -135,7 +135,7 @@ async function buildResult(user: PublicUser): Promise<AuthResult> {
 // ───────────────────────── helpers ─────────────────────────
 
 async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, 12);
+  return bcrypt.hash(password, 10);
 }
 
 function assertSignupAllowed(existing: { isPreapproved: boolean } | null): void {

@@ -130,8 +130,7 @@ const AdminDashboard = () => {
   }, [selectedId, loadDetail]);
 
   const refreshAfterAction = async (id) => {
-    await loadQueue();
-    await loadDetail(id);
+    await Promise.all([loadQueue(), loadDetail(id)]);
   };
 
   const runAction = async (fn) => {
@@ -415,11 +414,15 @@ const AdminDashboard = () => {
                             onChange={(e) => setSelectedAlumniId(e.target.value)}
                             style={{ marginTop: '0.5rem' }}
                           >
-                            {alumniOptions.map((a) => (
-                              <option key={a.id} value={a.id}>
-                                {a.label}
-                              </option>
-                            ))}
+                            {alumniOptions.length === 0 ? (
+                              <option value="">No alumni accepting referrals yet</option>
+                            ) : (
+                              alumniOptions.map((a) => (
+                                <option key={a.id} value={a.id}>
+                                  {a.label}
+                                </option>
+                              ))
+                            )}
                           </select>
                         </div>
                       )}

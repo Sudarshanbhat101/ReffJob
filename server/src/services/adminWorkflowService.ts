@@ -128,13 +128,18 @@ export async function getAdminRequestDetail(id: string) {
 
 export async function listAlumniForAssignment(company?: string) {
   const alumni = await prisma.alumni.findMany({
-    where: { deletedAt: null, emailVerified: true, verifiedByAdmin: true, acceptingRefs: true },
-    orderBy: { name: 'asc' },
+    where: { deletedAt: null, acceptingRefs: true },
+    orderBy: [{ verifiedByAdmin: 'desc' }, { name: 'asc' }],
   });
   if (!company?.trim()) return alumni;
-  const c = company.toLowerCase();
-  const matched = alumni.filter((a) => a.company.toLowerCase().includes(c));
-  return matched.length ? matched : alumni;
+  const c = company.trim().toLowerCase();
+  const isMatch = (aCompany: string) => {
+    const ac = aCompany.trim().toLowerCase();
+    return Boolean(ac) && (ac.includes(c) || c.includes(ac));
+  };
+  const matched = alumni.filter((a) => isMatch(a.company));
+  const rest = alumni.filter((a) => !isMatch(a.company));
+  return matched.length ? [...matched, ...rest] : alumni;
 }
 
 async function writeAudit(
@@ -236,12 +241,18 @@ export async function forwardRequest(
   }
 
   const alumni = await prisma.alumni.findFirst({
-    where: { id: alumniId, deletedAt: null, acceptingRefs: true, emailVerified: true, verifiedByAdmin: true },
+    where: { id: alumniId, deletedAt: null, acceptingRefs: true },
   });
   if (!alumni) throw new Error('Alumni not found or not accepting referrals');
 
   const now = new Date();
   const updated = await prisma.$transaction(async (tx) => {
+    if (!alumni.verifiedByAdmin) {
+      await tx.alumni.update({
+        where: { id: alumniId },
+        data: { verifiedByAdmin: true, verifiedAt: now },
+      });
+    }
     await tx.referralRequest.update({
       where: { id: requestId },
       data: {
@@ -283,7 +294,7 @@ export async function forwardRequest(
     updated.studentId, 'Forwarded to alumni', `Your request for ${updated.jobTitle} at ${updated.jobCompany} was forwarded to an alumni reviewer.`,
     { subject: 'Referral forwarded to alumni', html: stateChangeEmailTemplate('Forwarded To Alumni', updated.jobCompany) }
   );
-  await sendEmailSafe(
+  void sendEmailSafe(
     alumni.email,
     'New referral request assigned',
     alumniAssignedEmailTemplate(updated.jobTitle, updated.jobCompany)
