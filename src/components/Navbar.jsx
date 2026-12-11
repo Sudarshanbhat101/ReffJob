@@ -36,7 +36,7 @@ const Navbar = () => {
       boxShadow: '0 4px 30px rgba(0, 0, 0, 0.01)'
     }}>
       <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', textDecoration: 'none' }}>
-        <div style={{ width: '36px', height: '36px', background: 'linear-gradient(135deg, var(--accent), var(--accent-purple))', borderRadius: '8px', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.2)' }}></div>
+        <img src="/reffjob-logo.svg" alt="ReffJob logo" style={{ width: '36px', height: '36px', borderRadius: '8px', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.2)' }} />
         <span style={{ fontSize: '1.6rem', fontWeight: '800', letterSpacing: '-0.05em', background: 'linear-gradient(135deg, #0f172a, #1e293b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>ReffJob</span>
       </Link>
 

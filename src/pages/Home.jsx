@@ -315,7 +315,7 @@ const Home = () => {
           <div className="grid-3-footer" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '4rem', marginBottom: '6rem' }}>
              <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '2rem' }}>
-                   <div style={{ width: '40px', height: '40px', background: 'var(--accent)', borderRadius: '8px' }}></div>
+                   <img src="/reffjob-logo.svg" alt="ReffJob logo" style={{ width: '40px', height: '40px', borderRadius: '8px', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.2)' }} />
                    <span style={{ fontSize: '1.8rem', fontWeight: '800' }}>ReffJob</span>
                 </div>
                 <p style={{ color: 'var(--text-secondary)', maxWidth: '400px', lineHeight: '1.6', marginBottom: '2.5rem' }}>
