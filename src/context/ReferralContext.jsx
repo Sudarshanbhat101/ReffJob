@@ -444,6 +444,15 @@ export const ReferralProvider = ({ children }) => {
     return readJson(res);
   };
 
+  const matchJd = async (file, jobDescription) => {
+    const body = new FormData();
+    body.append('cv', file);
+    body.append('job_description', jobDescription);
+    const res = await apiFetch('/ai/cv/jd-match', { method: 'POST', body });
+    if (!res.ok) await parseError(res);
+    return readJson(res);
+  };
+
   const fetchInterviews = async () => {
     const res = await apiFetch('/ai/interviews');
     if (!res.ok) await parseError(res);
@@ -648,7 +657,9 @@ export const ReferralProvider = ({ children }) => {
         markNotificationsRead,
         fetchAiStatus,
         fetchLatestCvAnalysis,
+        apiFetch,
         analyzeCv,
+        matchJd,
         fetchInterviews,
         startInterview,
         fetchInterview,

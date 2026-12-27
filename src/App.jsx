@@ -12,7 +12,7 @@ import StudentProfile from './pages/student/StudentProfile';
 import StudentNotifications from './pages/student/StudentNotifications';
 import StudentSettings from './pages/student/StudentSettings';
 import StudentCvScorer from './pages/student/StudentCvScorer';
-import StudentInterview from './pages/student/StudentInterview';
+import StudentInterview from './pages/student/InterviewHub';
 import AlumniDashboard from './pages/AlumniDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 

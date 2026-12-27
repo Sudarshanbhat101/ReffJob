@@ -6,7 +6,7 @@ import { UserRole } from '@prisma/client';
 import type { AuthRequest } from '../middlewares/auth.js';
 import { requireAuth, requireRole } from '../middlewares/auth.js';
 import { validateBody } from '../middlewares/validate.js';
-import { audioUpload } from '../middlewares/upload.js';
+import { audioUpload, pdfUpload } from '../middlewares/upload.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { aiRequest } from '../lib/aiClient.js';
 import { httpError } from '../lib/emailPolicy.js';
@@ -49,6 +49,16 @@ router.get('/cv/latest', asyncHandler(async (req: AuthRequest, res: Response) =>
 }));
 router.post('/cv/analyze', validateBody(analyzeSchema), asyncHandler(async (req: AuthRequest, res: Response) => {
   res.json(await analyzeStudentCv(req.auth!.sub, Boolean(req.body.force)));
+}));
+
+router.post('/cv/jd-match', pdfUpload.single('cv'), asyncHandler(async (req: AuthRequest, res: Response) => {
+  const file = (req as AuthRequest & { file?: Express.Multer.File }).file;
+  const jd = String(req.body.job_description ?? '').trim();
+  if (!file || jd.length < 30) throw httpError(400, 'Attach a PDF and paste the job description.');
+  const form = new FormData();
+  form.append('file', new Blob([new Uint8Array(file.buffer)], { type: 'application/pdf' }), 'resume.pdf');
+  form.append('job_description', jd);
+  res.json(await aiRequest('/v1/resume/jd-match', { method: 'POST', form }));
 }));
 
 router.get('/interviews', asyncHandler(async (req: AuthRequest, res: Response) => {

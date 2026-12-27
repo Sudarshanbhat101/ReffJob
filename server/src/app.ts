@@ -14,6 +14,7 @@ import authRoutes from './routes/auth.js';
 import jobRoutes from './routes/jobs.js';
 import referralRoutes from './routes/referrals.js';
 import adminRoutes from './routes/admin.js';
+import proRoutes from './routes/pro.js';
 import cvRoutes from './routes/cv.js';
 import healthRoutes from './routes/health.js';
 import studentRoutes from './routes/student.js';
@@ -50,6 +51,7 @@ export function createApp() {
   app.use('/api/v1/cv', cvRoutes);
   app.use('/api/student', studentRoutes);
   app.use('/api/admin/import', importRoutes);
+  app.use('/api/ai-pro', proRoutes);
   app.use('/api/ai', aiRoutes);
 
   try {

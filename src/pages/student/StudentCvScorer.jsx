@@ -3,6 +3,8 @@ import { ReferralContext } from '../../context/ReferralContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Upload, RefreshCw, CheckCircle2, AlertTriangle, TrendingUp } from 'lucide-react';
 
+import JdMatch from './JdMatch';
+
 const ScoreRing = ({ score }) => {
   const color = score >= 80 ? '#22c55e' : score >= 60 ? '#f59e0b' : '#ef4444';
   const circumference = 2 * Math.PI * 54;
@@ -207,6 +209,8 @@ const StudentCvScorer = () => {
           )}
         </>
       )}
+
+      <JdMatch />
 
       <AnimatePresence>
         {toast && (
